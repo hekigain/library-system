@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}マイページ{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">マイページ</h1>
+
+    {% if notifications %}
+    <div class="alert alert-info">
+        <h5>新しいお知らせ</h5>
+        <ul class="list-unstyled mb-0">
+            {% for notification in notifications %}
+                <li>{{ notification.message }} 
+                    <a href="{% url 'read_notification' notification.pk %}" class="btn-close" aria-label="Close"></a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <section>
+        <h3 class="mt-5">借りている本</h3>
+        {% if borrowed_books %}
+            <ul class="list-group">
+                {% for book in borrowed_books %}
+                    <li class="list-group-item">
+                        <strong>{{ book.title }}</strong> (返却期限: {{ book.due_date }})
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>現在借りている本はありません。</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h3 class="mt-5">予約している本</h3>
+        {% if reservations %}
+            <ul class="list-group">
+                {% for item in reservations %}
+                    <li class="list-group-item">
+                        <strong>{{ item.reservation.book.title }}</strong> (現在の予約順位: {{ item.rank }}番目)
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>現在予約している本はありません。</p>
+        {% endif %}
+    </section>
+{% endblock %}

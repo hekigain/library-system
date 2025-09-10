@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}書籍一覧{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">書籍一覧</h1>
+    <div class="list-group">
+        {% for book in books %}
+            <a href="{% url 'book_detail' book.pk %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ book.title }}</h5>
+                    <small>
+                        {% if book.status == 'available' %}
+                            <span class="badge bg-success">利用可能</span>
+                        {% else %}
+                            <span class="badge bg-danger">貸出中</span>
+                        {% endif %}
+                    </small>
+                </div>
+                <p class="mb-1">{{ book.author }}</p>
+            </a>
+        {% empty %}
+            <p>登録されている本はありません。</p>
+        {% endfor %}
+    </div>
+{% endblock %}
